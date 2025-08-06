@@ -20,6 +20,17 @@ app.get('/delete/:id',async(req,res)=>
     let users=await userModel.findOneAndDelete({_id:req.params.id})
     res.redirect("/read");
 })
+app.get('/edit/:userId',async(req,res)=>
+{
+  let user=await userModel.findOne({_id:req.params.userId});
+  res.render("edit",{user});
+})
+app.post('/update/:userId',async(req,res)=>
+{
+  let {image,name,email}=req.body; 
+  let user=await userModel.findOneAndUpdate({_id:req.params.userId},{image,name,email},{new:true});
+  res.redirect("/read"); 
+})
 app.post ('/create',async(req,res)=>
 {
  let {name,email,image}=req.body;
